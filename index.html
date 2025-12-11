@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mercedes Showcase</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Splash screen стилове */
+    #splash {
+      position: fixed;
+      inset: 0;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      flex-direction: column;
+      color: #fff;
+    }
+    #splash img {
+      width: 150px;
+      height: auto;
+      opacity: 0;
+      transform: scale(0.5);
+      animation: logoFadeIn 1.5s forwards;
+    }
+    @keyframes logoFadeIn {
+      0% { opacity: 0; transform: scale(0.5); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    #splash span {
+      margin-top: 12px;
+      font-size: 18px;
+      opacity: 0;
+      animation: textFadeIn 1.5s forwards;
+      animation-delay: 0.7s;
+    }
+    @keyframes textFadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <!-- SPLASH SCREEN -->
+  <div id="splash">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/9/90/Mercedes-Logo.svg" alt="Mercedes Logo">
+    <span>Mercedes Showcase</span>
+  </div>
+
+  <!-- VIDEO BACKGROUND -->
+  <div id="video-wrap">
+    <video autoplay loop muted playsinline>
+      <source src="Mercedes AMG GT Black Series - 4K Cinematic Video (Sound, Interior, Exterior).mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <header>
+    <a href="#home" class="brand">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/90/Mercedes-Logo.svg" alt="Mercedes Logo">
+      <div>
+        <div style="font-weight:700;font-size:20px">Mercedes Showcase</div>
+        <small style="opacity:0.85;color:#fff">Класически & модерни модели</small>
+      </div>
+    </a>
+    <nav>
+      <a href="#home" data-link>Начало</a>
+      <a href="#models" data-link>Модели</a>
+      <a href="#favorites" data-link>Любими</a>
+      <a href="#about" data-link>За нас</a>
+      <a href="#contact" data-link>Контакти</a>
+      <a href="#inquiry" data-link>Запитване</a>
+    </nav>
+  </header>
+
+  <main id="app"></main>
+
+  <footer>© 2025 Mercedes Showcase — Всички права запазени</footer>
+
+  <script src="funkciq.js"></script>
+  <script>
+    // SPLASH SCREEN
+    window.addEventListener('load', () => {
+      const splash = document.getElementById('splash');
+      setTimeout(() => {
+        splash.style.transition = 'opacity 0.8s';
+        splash.style.opacity = 0;
+        setTimeout(() => splash.style.display = 'none', 800);
+      }, 2500);
+    });
+  </script>
+</body>
+</html>
